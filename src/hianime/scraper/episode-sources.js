@@ -83,10 +83,10 @@ const pickServer = (servers, requestedServer) => {
 
   const target = String(requestedServer || 'hd-1').toLowerCase().trim();
 
-  const exact = servers.find((s) => s.nameId === target);
-  if (exact) return exact;
-
-  return servers[0];
+  // Return ONLY the requested server. No fallback to servers[0] — substituting a
+  // different server masks which one is actually being tested. If it isn't
+  // available for this episode/category, the caller raises a clear error.
+  return servers.find((s) => s.nameId === target) || null;
 };
 
 const extractTracksFromEmbedUrl = (embedUrl) => {
